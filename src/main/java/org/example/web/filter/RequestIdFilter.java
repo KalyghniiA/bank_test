@@ -1,4 +1,4 @@
-package org.example.filter;
+package org.example.web.filter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

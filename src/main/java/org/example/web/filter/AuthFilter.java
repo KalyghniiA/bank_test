@@ -1,4 +1,4 @@
-package org.example.filter;
+package org.example.web.filter;
 
 
 import jakarta.servlet.FilterChain;
@@ -55,7 +55,7 @@ public class AuthFilter extends HttpFilter {
             return true;
         }
 
-        if (paths[2].equals("persons") && method.equals("POST") && req.getPathInfo() == null) {
+        if ("POST".equals(method) && "/api/persons".equals(req.getServletPath())) {
             return true;
         }
 

@@ -1,5 +1,6 @@
 package org.example.repository;
 
+import org.example.exceptions.RepositoryItemExistsException;
 import org.example.exceptions.RepositoryParamException;
 import org.example.exceptions.RepositoryException;
 import org.example.exceptions.SQLTransactionException;
@@ -17,7 +18,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 
 @org.springframework.stereotype.Repository
-public class JDBCBankAccountRepository implements Repository<UUID, BankAccount> {
+public class JDBCBankAccountRepository implements BankAccountRepository<UUID, BankAccount> {
 
     @Override
     public void save(UUID id, BankAccount item) {
@@ -220,7 +221,7 @@ public class JDBCBankAccountRepository implements Repository<UUID, BankAccount> 
             }
     }
 
-
+    @Override
     public List<BankAccount> getByAccountType(AccountType accountType) {
         List<BankAccount> result = new ArrayList<>();
         String sql = """
@@ -251,6 +252,7 @@ public class JDBCBankAccountRepository implements Repository<UUID, BankAccount> 
         }
     }
 
+    @Override
     public List<BankAccount> getByUserId(UUID userId) {
         List<BankAccount> result = new ArrayList<>();
         String sql = """
@@ -273,6 +275,7 @@ public class JDBCBankAccountRepository implements Repository<UUID, BankAccount> 
         }
     }
 
+    @Override
     public List<BankAccount> getByStatus(AccountStatus status) {
         List<BankAccount> result = new ArrayList<>();
         String sql = """
@@ -298,6 +301,28 @@ public class JDBCBankAccountRepository implements Repository<UUID, BankAccount> 
         }
     }
 
+    @Override
+    public UUID getPersonIdByAccountId(UUID accountId) {
+        String sql = """
+                select person_id from bank_account where id = ?;
+                """;
+        try (PreparedStatement ps = ConnectionHolder.get().prepareStatement(sql)) {
+            ps.setObject(1, accountId);
+            ResultSet rs = ps.executeQuery();
+            UUID result = null;
+            if (rs.next()) {
+                result = UUID.fromString(rs.getString("person_id"));
+            }
+
+            if (result == null) {
+                throw new RepositoryItemExistsException("Данного счета нет в базе");
+            }
+
+            return result;
+        } catch (SQLException e) {
+            throw new RepositoryException("Произошла ошибка базы", e);
+        }
+    }
 
     private BankAccount mapping(ResultSet rs) throws SQLException {
         UUID personId = UUID.fromString(rs.getString("person_id"));

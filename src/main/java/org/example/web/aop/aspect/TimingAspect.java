@@ -1,4 +1,4 @@
-package org.example.aop.aspect;
+package org.example.web.aop.aspect;
 
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 public class TimingAspect {
     private static final Logger log = LoggerFactory.getLogger(TimingAspect.class);
 
-    @Around("@annotation(org.example.aop.Timed)")
+    @Around("@annotation(org.example.web.aop.Timed)")
     public Object measure(ProceedingJoinPoint pjp) throws Throwable {
         long start = System.nanoTime();
         try {

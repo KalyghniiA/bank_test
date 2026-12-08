@@ -34,7 +34,8 @@ CREATE TABLE "transaction" (
   type bigint not null ,
   amount numeric(15, 2) not null,
   timestep timestamp not null default now(),
-  related_account_id uuid
+  related_account_id uuid,
+  description varchar(255)
 );
 
 CREATE TABLE transaction_type (
@@ -68,6 +69,19 @@ create table credentials (
     password_hash bytea not null,
     salt bytea not null,
     iterations int not null default 600000
+);
+
+create table transfer_templates (
+    id uuid primary key,
+    template_name varchar(100) not null,
+    person_id uuid not null,
+    account_from_id uuid not null check( account_from_id <> account_to_id ),
+    account_to_id uuid not null check(account_to_id <> account_from_id),
+    amount numeric(15,2) not null check(amount > 0),
+    description varchar(255),
+    foreign key (person_id) references person(id),
+    foreign key (account_from_id) references bank_account(id),
+    foreign key (account_to_id) references bank_account(id)
 );
 
 
