@@ -1,4 +1,4 @@
-package org.example.servlet;
+package org.example.web.servlet;
 
 
 import jakarta.servlet.http.HttpServlet;

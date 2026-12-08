@@ -1,4 +1,4 @@
-package org.example.aop;
+package org.example.web.aop;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

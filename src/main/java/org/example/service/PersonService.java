@@ -1,6 +1,6 @@
 package org.example.service;
 
-import org.example.aop.Timed;
+import org.example.web.aop.Timed;
 import org.example.dto.AccountRequestDTO;
 import org.example.dto.CredentialsRequestDTO;
 import org.example.dto.PersonRequestDTO;

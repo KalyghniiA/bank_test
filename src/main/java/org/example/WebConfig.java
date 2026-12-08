@@ -1,12 +1,10 @@
 package org.example;
 
 import jakarta.validation.Validator;
-import org.example.filter.AuthFilter;
-import org.example.filter.RequestIdFilter;
+import org.example.web.filter.AuthFilter;
+import org.example.web.filter.RequestIdFilter;
 import org.example.service.PersonService;
-import org.example.servlet.AuthServlet;
-import org.example.servlet.MeServlet;
-import org.example.servlet.PersonServlet;
+import org.example.web.servlet.AuthServlet;
 import org.example.util.JsonSupport;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
@@ -21,16 +19,6 @@ public class WebConfig {
     @Bean
     public ServletRegistrationBean<AuthServlet> authServlet(JsonSupport json, Validator validator, PersonService personService) {
         return new ServletRegistrationBean<>(new AuthServlet(json, validator, personService), "/api/auth/*");
-    }
-
-    @Bean
-    public ServletRegistrationBean<MeServlet> meServlet(JsonSupport json, PersonService personService) {
-        return new ServletRegistrationBean<>(new MeServlet(json, personService), "/api/me");
-    }
-
-    @Bean
-    public ServletRegistrationBean<PersonServlet>  personServlet(JsonSupport json, PersonService personService, Validator validator) {
-        return new ServletRegistrationBean<>(new PersonServlet(personService, json, validator), "/api/persons/*");
     }
 
     @Bean
